@@ -1,56 +1,38 @@
-# Welcome to your Expo app 👋
+# TasksHub
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Mobile Application Development — **Practical Tutorial 07: Persistent Storage & Local Notifications** (Department of Statistics & Computer Science, University of Kelaniya)[cite: 2].
 
-## Get started
+## Overview
 
-1. Install dependencies
+**TasksHub** is a React Native and Expo mobile application built with Expo Router using a hybrid navigation structure (bottom tabs paired with a modal/stack screen)[cite: 3, 4]. It demonstrates how to persist data locally across app restarts using `AsyncStorage`, trigger immediate local notifications with `expo-notifications`, pick profile images from the device gallery using `expo-image-picker`, and clear stored local data[cite: 2, 7, 9, 10].
 
-   ```bash
-   npm install
-   ```
+## Key Features Implemented
 
-2. Start the app
+- **Hybrid Navigation (`app/_layout.tsx` & `app/(tabs)/_layout.tsx`):** Configured root stack navigation alongside a bottom tab bar (`Dashboard` and `Profile`) using `@expo/vector-icons` (`MaterialCommunityIcons`) and foreground notification handling via `Notifications.setNotificationHandler`[cite: 4].
+- **Add Task & Local Notifications (`app/add-task.tsx`):** Collects task details, validates required fields, reads and parses existing tasks from `AsyncStorage`, appends the new task object, serializes the updated array with `JSON.stringify()`, triggers an immediate local notification using `Notifications.scheduleNotificationAsync()`, and navigates back[cite: 5, 6].
+- **Task Dashboard (`app/(tabs)/index.tsx`):** Uses `useFocusEffect` and `useCallback` to reload persisted tasks from `AsyncStorage` (`JSON.parse()`) whenever the Dashboard screen comes into focus, displaying saved tasks or an empty-state prompt[cite: 7].
+- **Student Profile, Image Picker & Storage Reset (`app/(tabs)/profile.tsx`):** Loads and saves student profile details (`name`, `id`, and selected `imageUri`) under `studentProfile` in `AsyncStorage`, requests media library permission to crop and select a square avatar image via `expo-image-picker`, and provides a clear action using `AsyncStorage.clear()`[cite: 9, 10].
 
-   ```bash
-   npx expo start
-   ```
+## Installed Packages
 
-In the output, you'll find options to open the app in a
+- `@react-native-async-storage/async-storage`[cite: 3]
+- `expo-notifications`[cite: 3]
+- `expo-image-picker`[cite: 3]
+- `@expo/vector-icons`[cite: 3]
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Project Structure
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+```text
+app/
+├── _layout.tsx
+├── add-task.tsx
+└── (tabs)/
+    ├── _layout.tsx
+    ├── index.tsx
+    └── profile.tsx
+Output_Screens/
+```[cite: 3, 11]
 
-## Get a fresh project
+## Output Screenshots
 
-When you're ready, run:
-
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
-
-### Other setup steps
-
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Screenshots demonstrating task creation, local notifications, dashboard updates, profile saving, image picker selection, and clearing storage are saved in the `Output_Screens/` folder[cite: 6, 7, 10, 11].
